@@ -377,6 +377,19 @@ return {
         explorer = {
           hidden = read_explorer_hidden(),
           ignored = true,
+          format = function(item, picker)
+            local parts = Snacks.picker.format.file(item, picker)
+            if item.dir then
+              for _, part in ipairs(parts) do
+                if part[2] == "Directory" then
+                  part[2] = "SnacksExplorerFolderIcon"
+                elseif part[2] == "SnacksPickerDirectory" then
+                  part[2] = "SnacksExplorerFolderName"
+                end
+              end
+            end
+            return parts
+          end,
           actions = {
             toggle_explorer_hidden = toggle_explorer_hidden,
           },
@@ -477,16 +490,6 @@ return {
 
     vim.ui.select = Snacks.picker.select
 
-    local function set_picker_highlights()
-      vim.api.nvim_set_hl(0, "SnacksPickerDir", { link = "Comment" })
-      vim.api.nvim_set_hl(0, "SnacksExplorerBreadcrumbPrefix", { link = "DiagnosticInfo" })
-      vim.api.nvim_set_hl(0, "SnacksExplorerBreadcrumbDir", { link = "Directory" })
-      vim.api.nvim_set_hl(0, "SnacksExplorerBreadcrumbSep", { link = "Comment" })
-    end
-    set_picker_highlights()
-    vim.api.nvim_create_autocmd("ColorScheme", {
-      callback = set_picker_highlights,
-    })
     vim.api.nvim_create_autocmd("WinClosed", {
       group = explorer_breadcrumb_group,
       callback = function()
