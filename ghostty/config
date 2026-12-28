@@ -11,12 +11,12 @@ confirm-close-surface = false
 link-url = true
 
 # Font
-font-family = JetBrains Mono
+font-family = Monaspace Neon
 font-family = Symbols Nerd Font Mono
 font-family = UDEV Gothic
-font-family-bold = JetBrains Mono Bold
-font-family-italic = JetBrains Mono Italic
-font-family-bold-italic = JetBrains Mono Bold Italic
+font-family-bold = Monaspace Neon
+font-family-italic = Monaspace Neon
+font-family-bold-italic = Monaspace Neon
 font-size = 14
 # Slightly increase line spacing for readability.
 adjust-cell-height = 7%
@@ -30,7 +30,7 @@ split-preserve-zoom = true
 window-padding-x = 12
 window-padding-y = 0
 window-colorspace = display-p3
-window-decoration = none
+window-decoration = auto
 
 # Keyboard
 keybind = shift+escape=unbind
